@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-studio-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChromaFrame — Guided Color Scheme Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-studio" class="skip-link">Skip to workspace</a>
+  <div class="sr-only" id="sr-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!-- Hidden SVG filters for color-vision deficiency simulation -->
+  <svg class="sr-only-svg" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cvd-protanopia">
+        <feColorMatrix type="matrix" values="
+          0.567 0.433 0.000 0 0
+          0.558 0.442 0.000 0 0
+          0.000 0.242 0.758 0 0
+          0.000 0.000 0.000 1 0" />
+      </filter>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="
+          0.625 0.375 0.000 0 0
+          0.700 0.300 0.000 0 0
+          0.000 0.300 0.700 0 0
+          0.000 0.000 0.000 1 0" />
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="
+          0.950 0.050 0.000 0 0
+          0.000 0.433 0.567 0 0
+          0.000 0.475 0.525 0 0
+          0.000 0.000 0.000 1 0" />
+      </filter>
+      <filter id="cvd-achromatopsia">
+        <feColorMatrix type="matrix" values="
+          0.299 0.587 0.114 0 0
+          0.299 0.587 0.114 0 0
+          0.299 0.587 0.114 0 0
+          0.000 0.000 0.000 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Sleek 56px Translucent Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="bm-1"></span>
+          <span class="bm-2"></span>
+          <span class="bm-3"></span>
+        </div>
+        <h1 class="brand-title">ChromaFrame</h1>
+      </div>
+
+      <nav class="stepper" id="stepper" aria-label="Color selection steps"></nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-tool btn-tool-strong" id="btn-open-library" title="Browse 48 ready-made brand &amp; education templates plus 36 curated presets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Library</span>
+          <span class="count-pill" id="library-count">84</span>
+        </button>
+        <button type="button" class="btn-tool" id="btn-open-saved" title="View, export, or import saved palettes">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved</span>
+          <span class="count-pill" id="saved-count">0</span>
+        </button>
+        <span class="v-divider" aria-hidden="true"></span>
+        <button type="button" class="btn-tool" id="btn-toggle-cvd-assist" title="Colorblind Assist Mode: adds shape symbols, hatch patterns, color-family names (e.g. Dark Cool Green), hue slider labels, and blue/orange status colors" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Colorblind</span>
+        </button>
+        <button type="button" class="btn-icon-only" id="btn-open-help" title="How it works &amp; keyboard shortcuts" aria-label="Help and shortcuts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button type="button" class="btn-icon-only" id="btn-toggle-studio" title="Toggle neutral light/dark workspace" aria-label="Toggle workspace theme" aria-pressed="false">
+          <svg id="icon-studio-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-studio-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Split Studio -->
+  <main class="studio" id="main-studio" tabindex="-1">
+    <!-- Left Inspector Rail (independently scrollable, sticky footer) -->
+    <aside class="selector-panel" id="selector-panel" aria-label="Color selection steps panel"></aside>
+
+    <!-- Right Spacious Preview Canvas -->
+    <section class="canvas-pane" aria-label="Live palette preview">
+      <div class="canvas-inner">
+        <!-- Airy Palette Meta Header -->
+        <div class="canvas-head">
+          <div class="canvas-title-wrap">
+            <h2 class="canvas-title" id="canvas-palette-title">Cinema Navy &amp; Gold</h2>
+            <span class="canvas-ratio-badge" id="canvas-ratio-badge" title="60% background, 30% secondary, 10% accent">60 / 30 / 10</span>
+            <button type="button" class="canvas-grad-badge" id="btn-clear-applied-grad" hidden title="Click to switch previews back to solid Base color">Gradient BG &times;</button>
+          </div>
+          <div class="canvas-head-right">
+            <div class="contrast-strip" id="contrast-strip"></div>
+            <select id="vision-select" class="select-compact" aria-label="Colorblindness preview" title="Preview how this palette looks to colorblind viewers">
+              <option value="normal">Normal Vision</option>
+              <option value="deuteranopia">Red-Green Weak (Deuteranopia)</option>
+              <option value="protanopia">Red Blind (Protanopia)</option>
+              <option value="tritanopia">Blue-Yellow Weak (Tritanopia)</option>
+              <option value="achromatopsia">Black &amp; White (Grayscale)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 50-950 Tonal Micro-Strip (UI Colors inspired) -->
+        <div class="shade-section pro-only">
+          <div class="shade-section-head">
+            <span class="shade-section-label" id="shade-strip-label">Shades of Base</span>
+            <span class="shade-section-hint">Click any shade to copy its HEX code</span>
+          </div>
+          <div class="shade-strip-wrap" id="shade-strip"></div>
+        </div>
+
+        <!-- 5 Grouped Preview Mode Tabs + Inline Sub-Switcher -->
+        <div class="preview-nav-bar">
+          <div class="preview-tabs" id="preview-tabs" role="tablist" aria-label="Preview categories">
+            <button type="button" class="pv-tab is-active" data-preview-group="web" role="tab" aria-selected="true" aria-controls="preview-stage">Web &amp; Brand</button>
+            <button type="button" class="pv-tab" data-preview-group="video" role="tab" aria-selected="false" aria-controls="preview-stage">Video</button>
+            <button type="button" class="pv-tab" data-preview-group="education" role="tab" aria-selected="false" aria-controls="preview-stage">Education</button>
+            <button type="button" class="pv-tab" data-preview-group="studio" role="tab" aria-selected="false" aria-controls="preview-stage">Gradients &amp; Board</button>
+            <button type="button" class="pv-tab" data-preview-group="audit" role="tab" aria-selected="false" aria-controls="preview-stage">Audit</button>
+          </div>
+          <div class="preview-subtabs" id="preview-subtabs" role="group" aria-label="Preview view"></div>
+        </div>
+
+        <!-- Elevated Live Preview Stage -->
+        <div class="preview-stage-wrap" id="preview-stage-wrap">
+          <div class="browser-chrome" id="browser-chrome" aria-hidden="true">
+            <span class="bc-dots"><i></i><i></i><i></i></span>
+            <span class="bc-url">app.yourbrand.com</span>
+            <span class="bc-spacer"></span>
+          </div>
+          <div class="preview-stage" id="preview-stage" role="tabpanel" aria-label="Active preview panel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Semantic Palette Dock (Realtime Colors + Coolors inspired) -->
+  <div class="floating-dock" id="floating-dock" role="region" aria-label="Active palette toolbar">
+    <div class="dock-swatches" id="swatch-strip"></div>
+    <span class="v-divider dock-div" aria-hidden="true"></span>
+    <div class="dock-actions">
+      <button type="button" class="dock-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+      </button>
+      <button type="button" class="dock-btn" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+      </button>
+      <button type="button" class="dock-btn" id="btn-swap" title="Swap Base and Secondary colors" aria-label="Swap Base and Secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+      <button type="button" class="dock-btn dock-btn-wide" id="btn-shuffle" title="Shuffle unlocked colors (Spacebar)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>Shuffle</span>
+        <kbd class="kbd">Space</kbd>
+      </button>
+      <button type="button" class="dock-btn dock-btn-primary" id="btn-dock-export" data-go-step="5" title="Review and export palette">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal for Brand Templates, Presets & Saved Palettes -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modal-title">Starter Presets</h2>
+          <p class="modal-sub" id="modal-sub">Pick a starting palette and customize any step.</p>
+        </div>
+        <button type="button" class="btn-icon-only" id="btn-close-modal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/color-engine.js"></script>
+  <script src="js/image-analyzer.js"></script>
+  <script src="js/brand-templates.js"></script>
+  <script src="js/previews.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
