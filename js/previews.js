@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Live Multi-Context Preview Renderers
+ * HueFrame — Live Multi-Context Preview Renderers
  * Supports: UI / Brand, Video Title Card, Motion Lower-Third, Training Slide, Palette Board.
  */
 (function (global) {

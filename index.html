@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChromaFrame — Guided Color Scheme Studio</title>
+  <title>HueFrame — Guided Color Scheme Studio</title>
+  <meta name="description" content="Build balanced, WCAG 2.2-checked 60-30-10 color schemes for UI, video, and education. Includes 84 templates, colorblind assist, image analyzer, and CSS/Tailwind/Figma/Adobe ASE exports.">
+  <meta name="theme-color" content="#0D1B2A">
+  <meta property="og:title" content="HueFrame — Guided Color Scheme Studio">
+  <meta property="og:description" content="Guided 60-30-10 color scheme builder with live UI, video &amp; education previews, WCAG 2.2 contrast audit, colorblind assist, and instant exports.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -48,11 +54,14 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <span class="bm-1"></span>
-          <span class="bm-2"></span>
-          <span class="bm-3"></span>
+          <svg viewBox="0 0 32 32" width="28" height="28" focusable="false">
+            <rect class="bm-frame" x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25"/>
+            <rect class="bm-1" x="4" y="4" width="13" height="24" rx="4"/>
+            <rect class="bm-2" x="19" y="4" width="9" height="15" rx="3.5"/>
+            <rect class="bm-3" x="19" y="21" width="9" height="7" rx="3.5"/>
+          </svg>
         </div>
-        <h1 class="brand-title">ChromaFrame</h1>
+        <h1 class="brand-title">HueFrame</h1>
       </div>
 
       <nav class="stepper" id="stepper" aria-label="Color selection steps"></nav>

@@ -1,4 +1,4 @@
-# ChromaFrame — Guided Color Scheme Selector
+# HueFrame — Guided Color Scheme Selector
 
 A standalone, zero-install web app for building balanced, WCAG 2.2-checked color schemes using the **60–30–10 rule** (and optional **50/25/25**, **70/20/10**, **60/20/10/10**, and **50/20/15/15** ratios) for UI branding, video & motion graphics, training & educational content, and theme design.
 
@@ -39,7 +39,7 @@ Double-click `index.html` to open it directly in any modern browser (Chrome, Edg
 
 ## Free Hosting (Static Site — Zero Backend)
 
-Because ChromaFrame is 100% static HTML, CSS, and JavaScript, you can host it for free in minutes:
+Because HueFrame is 100% static HTML, CSS, and JavaScript, you can host it for free in minutes:
 
 ### 1. Netlify Drop (Fastest — No Git Required)
 1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
@@ -64,6 +64,7 @@ Because ChromaFrame is 100% static HTML, CSS, and JavaScript, you can host it fo
 ```
 color-scheme-selector/
 ├── index.html          # App shell, stepper, grouped preview tabs, SVG vision filters
+├── favicon.svg         # 60-30-10 Bento Frame vector favicon
 ├── .nojekyll           # Ensures GitHub Pages serves static files directly
 ├── css/styles.css      # Neutral studio styling, Simple/Pro mode & preview templates
 └── js/

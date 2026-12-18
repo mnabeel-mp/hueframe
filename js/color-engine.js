@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Color Theory, Harmony & Recommendation Engine
+ * HueFrame — Color Theory, Harmony & Recommendation Engine
  * Pure vanilla JS (works over file:// without module bundler).
  */
 (function (global) {

@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Ready-Made Brand Color Scheme Templates by Industry
+ * HueFrame — Ready-Made Brand Color Scheme Templates by Industry
  * 30 verified palettes curated from Pinterest brand-identity research.
  */
 (function (global) {

@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Palette Exporter (CSS, Tailwind, JSON, Sheet, After Effects, PNG)
+ * HueFrame — Palette Exporter (CSS, Tailwind, JSON, Sheet, After Effects, PNG)
  */
 (function (global) {
   'use strict';
@@ -53,7 +53,7 @@
     var mesh = grads.find(function (g) { return g.id === 'aurora-mesh'; }) || grads[0];
     var accG = grads.find(function (g) { return g.id === 'accent-cta'; }) || grads[0];
     var lines = [];
-    if (inc.comments) lines.push('/* ' + (name || 'ChromaFrame Palette') + ' (' + o.ratioStr + ') */');
+    if (inc.comments) lines.push('/* ' + (name || 'HueFrame Palette') + ' (' + o.ratioStr + ') */');
     lines.push(':root {');
     if (inc.core) {
       if (inc.comments) lines.push('  /* Core Palette */');
@@ -114,7 +114,7 @@
     var mesh = grads.find(function (g) { return g.id === 'aurora-mesh'; }) || grads[0];
     var brandGrad = activeGrad ? activeGrad.css : grads[0].css;
     var lines = [];
-    if (inc.comments) lines.push('// ' + (name || 'ChromaFrame Palette') + ' (' + o.ratioStr + ') — tailwind.config.js');
+    if (inc.comments) lines.push('// ' + (name || 'HueFrame Palette') + ' (' + o.ratioStr + ') — tailwind.config.js');
     lines.push('module.exports = {', '  theme: {', '    extend: {');
     if (inc.core || inc.accent || inc.text) {
       lines.push('      colors: {', '        brand: {');
@@ -207,7 +207,7 @@
     var o = normalizeOpts(tokens, opts);
     var inc = o.include;
     var entries = getPaletteEntries(tokens, opts);
-    var lines = ['# ' + (name || 'ChromaFrame Palette') + ' (' + o.ratioStr + ')'];
+    var lines = ['# ' + (name || 'HueFrame Palette') + ' (' + o.ratioStr + ')'];
     if (inc.core || inc.accent) {
       lines.push('', '| Role | Share | Name | Description | HEX | RGB |', '| :--- | :---: | :--- | :--- | :--- | :--- |');
       entries.forEach(function (e) {
@@ -255,7 +255,7 @@
     var gStops = (activeGrad && activeGrad.stops && activeGrad.stops.length >= 2) ? activeGrad.stops : [tokens.base, tokens.secondary1, tokens.accent];
     var lines = [];
     if (inc.comments) {
-      lines.push('// ' + (name || 'ChromaFrame Palette') + ' — After Effects Expressions', '// Paste into a Color property or a "COLORS" control null.', '');
+      lines.push('// ' + (name || 'HueFrame Palette') + ' — After Effects Expressions', '// Paste into a Color property or a "COLORS" control null.', '');
     }
     if (inc.core) {
       lines.push(
@@ -395,7 +395,7 @@
     // Header
     ctx.fillStyle = '#6B7280';
     ctx.font = '500 18px Inter, -apple-system, Segoe UI, sans-serif';
-    ctx.fillText('CHROMAFRAME  ·  COLOR SCHEME SPEC', 96, 118);
+    ctx.fillText('HUEFRAME  ·  COLOR SCHEME SPEC', 96, 118);
 
     ctx.fillStyle = '#111827';
     ctx.font = '700 42px Inter, -apple-system, Segoe UI, sans-serif';
@@ -634,7 +634,7 @@
       { label: 'Focus Ring', hex: tokens.focusRingOnBase }
     );
 
-    var groupName = (name || 'ChromaFrame Palette').slice(0, 60);
+    var groupName = (name || 'HueFrame Palette').slice(0, 60);
     var utf16Len = function (s) { return (s.length + 1) * 2; };
     var totalBlocks = swatches.length + 2; // group start + colors + group end
 

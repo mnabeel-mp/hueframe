@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Main Application Controller
+ * HueFrame — Main Application Controller
  */
 (function (global) {
   'use strict';
@@ -10,12 +10,12 @@
   var PR = global.PreviewRenderer;
   var EX = global.ExportTools;
 
-  var STORAGE_KEY = 'chromaframe_saved_palettes_v1';
-  var THEME_KEY = 'chromaframe_studio_theme_v1';
-  var QS_KEY = 'chromaframe_hide_quickstart_v1';
-  var CVD_KEY = 'chromaframe_cvd_prefs_v1';
-  var MODE_KEY = 'chromaframe_ui_mode_v1';
-  var FONTS_KEY = 'chromaframe_live_fonts_v1';
+  var STORAGE_KEY = 'hueframe_saved_palettes_v1';
+  var THEME_KEY = 'hueframe_studio_theme_v1';
+  var QS_KEY = 'hueframe_hide_quickstart_v1';
+  var CVD_KEY = 'hueframe_cvd_prefs_v1';
+  var MODE_KEY = 'hueframe_ui_mode_v1';
+  var FONTS_KEY = 'hueframe_live_fonts_v1';
 
   var PREVIEW_GROUPS = {
     web: [
@@ -347,7 +347,7 @@
 
   function loadStorage() {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('chromaframe_saved_palettes_v1');
       if (raw) {
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) state.saved = parsed;
@@ -654,9 +654,9 @@
     var bm1 = document.querySelector('.bm-1');
     var bm2 = document.querySelector('.bm-2');
     var bm3 = document.querySelector('.bm-3');
-    if (bm1) bm1.style.background = state.base;
-    if (bm2) bm2.style.background = state.secondaries[0];
-    if (bm3) bm3.style.background = state.accent;
+    if (bm1) bm1.style.fill = state.base;
+    if (bm2) bm2.style.fill = state.secondaries[0];
+    if (bm3) bm3.style.fill = state.accent;
   }
 
   /* ---------- Renderers ---------- */
@@ -1991,7 +1991,7 @@
 
   function openHelpModal() {
     setModalWide(false);
-    dom.modalTitle.textContent = 'How ChromaFrame Works';
+    dom.modalTitle.textContent = 'How HueFrame Works';
     dom.modalSub.textContent = 'A quick guide to picking balanced, readable color schemes — no design jargon required.';
     dom.modalBody.innerHTML = (
       '<div class="help-grid">' +
@@ -2339,7 +2339,7 @@
     }
 
     if (target.id === 'btn-export-saved') {
-      EX.downloadText('chromaframe-saved-palettes.json', JSON.stringify(state.saved, null, 2), 'application/json');
+      EX.downloadText('hueframe-saved-palettes.json', JSON.stringify(state.saved, null, 2), 'application/json');
       showToast('Exported ' + state.saved.length + ' saved palettes');
       return;
     }

@@ -1,5 +1,5 @@
 /**
- * ChromaFrame — Client-Side Image & Landing Page Color Scheme Analyzer
+ * HueFrame — Client-Side Image & Landing Page Color Scheme Analyzer
  * Analyzes uploaded screenshots/images locally via canvas RGBA pixels (no upload/server).
  */
 (function (global) {
